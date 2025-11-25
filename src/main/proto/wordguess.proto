@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.wordguess.grpc";
+option java_outer_classname = "WordGuessProto";
+
+package wordguess;
+
+service WordGuessService {
+  rpc RegisterPlayer (RegisterRequest) returns (RegisterResponse);
+  rpc GetMatrix (MatrixRequest) returns (MatrixResponse);
+  rpc StreamGameUpdates (StreamRequest) returns (stream GameUpdate);
+  rpc SubmitGuess (GuessRequest) returns (GuessResponse);
+  rpc GetScores (ScoreRequest) returns (ScoreResponse);
+}
+
+message RegisterRequest {
+  string playerName = 1;
+}
+
+message RegisterResponse {
+  string sessionId = 1;
+}
+
+message MatrixRequest {
+  string sessionId = 1;
+}
+
+message MatrixResponse {
+  repeated string rows = 1;
+  int32 currentRound = 2;
+}
+
+message StreamRequest {
+  string sessionId = 1;
+}
+
+enum UpdateType {
+  NEW_ROUND = 0;
+  ROUND_RESULT = 1;
+  GAME_END = 2;
+}
+
+message GameUpdate {
+  UpdateType type = 1;
+  string message = 2; // For hints or results
+  int32 roundNumber = 3;
+}
+
+message GuessRequest {
+  string sessionId = 1;
+  string guess = 2;
+}
+
+message GuessResponse {
+  bool correct = 1;
+  int32 pointsAwarded = 2;
+  string message = 3;
+}
+
+message ScoreRequest {
+  string sessionId = 1;
+}
+
+message PlayerScore {
+  string playerName = 1;
+  int32 score = 2;
+}
+
+message ScoreResponse {
+  repeated PlayerScore scores = 1;
+}

@@ -1,0 +1,14 @@
+com\wordguess\grpc\client\WordGuessClient$1.class
+com\wordguess\grpc\WordGuessServiceGrpc.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceFileDescriptorSupplier.class
+com\wordguess\grpc\WordGuessServiceGrpc$1.class
+com\wordguess\grpc\WordGuessServiceGrpc$AsyncService.class
+com\wordguess\grpc\WordGuessServiceGrpc$MethodHandlers.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceMethodDescriptorSupplier.class
+com\wordguess\grpc\WordGuessServiceGrpc$2.class
+com\wordguess\grpc\WordGuessServiceGrpc$3.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceStub.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceImplBase.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceBaseDescriptorSupplier.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceBlockingStub.class
+com\wordguess\grpc\WordGuessServiceGrpc$WordGuessServiceFutureStub.class
